@@ -21,7 +21,7 @@ export function PaymentRow({ p }: { p: Payment }) {
           width: 42,
           height: 42,
           borderRadius: 21,
-          backgroundColor: approved ? colors.primarySoft : colors.dangerSoft,
+          backgroundColor: approved ? colors.accentSoft : colors.dangerSoft,
           alignItems: 'center',
           justifyContent: 'center',
         }}
@@ -29,7 +29,7 @@ export function PaymentRow({ p }: { p: Payment }) {
         <Ionicons
           name={p.method === 'card' ? 'card' : 'document-text'}
           size={20}
-          color={approved ? colors.primary : colors.danger}
+          color={approved ? colors.ink : colors.danger}
         />
       </View>
       <View style={{ flex: 1 }}>

@@ -69,7 +69,7 @@ export default function ScanScreen() {
     return (
       <SafeAreaView style={styles.permission}>
         <View style={{ alignItems: 'center', gap: 12, padding: 24 }}>
-          <Ionicons name="camera" size={48} color={colors.primary} />
+          <Ionicons name="camera" size={48} color={colors.ink} />
           <T v="h2">Camera access needed</T>
           <T v="muted" style={{ textAlign: 'center' }}>
             Workiz Payments uses the camera only to read a {kind === 'card' ? 'card' : 'check'}. Photos are processed on your phone.

@@ -3,21 +3,21 @@ import { View } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { colors, shadow } from '@/lib/theme';
+import { FONT, colors, shadow } from '@/lib/theme';
 
 /**
- * Bottom tabs. The middle "+" is not a real screen: pressing it is intercepted and opens the
- * Add Payment modal, so a payment can be started from either tab with one tap.
+ * Bottom tabs on a dark bar, like the Workiz site. The middle yellow "+" is not a real screen:
+ * pressing it is intercepted and opens the Add Payment modal, so a payment starts with one tap from either tab.
  */
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontWeight: '700', fontSize: 11 },
-        tabBarStyle: { height: 64, paddingTop: 6, borderTopColor: colors.line, backgroundColor: colors.white },
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.mutedOnDark,
+        tabBarLabelStyle: { fontWeight: '700', fontSize: 11, fontFamily: FONT },
+        tabBarStyle: { height: 66, paddingTop: 6, borderTopWidth: 0, backgroundColor: colors.ink },
       }}
     >
       <Tabs.Screen
@@ -32,19 +32,21 @@ export default function TabsLayout() {
           tabBarIcon: () => (
             <View
               style={{
-                width: 56,
-                height: 56,
-                borderRadius: 28,
-                backgroundColor: colors.primary,
+                width: 58,
+                height: 58,
+                borderRadius: 29,
+                backgroundColor: colors.accent,
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginTop: -22,
+                marginTop: -24,
+                borderWidth: 4,
+                borderColor: colors.ink,
                 ...shadow,
-                shadowColor: colors.primary,
-                shadowOpacity: 0.4,
+                shadowColor: colors.accent,
+                shadowOpacity: 0.45,
               }}
             >
-              <Ionicons name="add" size={32} color="#fff" />
+              <Ionicons name="add" size={32} color={colors.ink} />
             </View>
           ),
         }}

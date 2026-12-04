@@ -1,11 +1,12 @@
 import React, { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { LoginSchema } from '@workiz/shared';
 import { Banner, Button, Screen, T, TextField, type TextInputRef } from '@/components/ui';
 import { ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { colors } from '@/lib/theme';
+import { FONT, colors } from '@/lib/theme';
 
 export default function LoginScreen() {
   const { signIn } = useAuth();
@@ -36,19 +37,22 @@ export default function LoginScreen() {
   }
 
   return (
-    <Screen scroll={false} edges={['top', 'bottom']}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 28 }}>
-        <View style={{ alignItems: 'center', gap: 10 }}>
-          <View style={{ width: 72, height: 72, borderRadius: 22, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="card" size={36} color="#fff" />
+    <Screen scroll={false} edges={['top', 'bottom']} bg={colors.ink}>
+      <StatusBar style="light" />
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 30 }}>
+        <View style={{ alignItems: 'center', gap: 14 }}>
+          {/* Wordmark badge in the Workiz yellow */}
+          <View style={{ backgroundColor: colors.accent, borderRadius: 14, paddingHorizontal: 18, paddingVertical: 10 }}>
+            <T style={{ fontSize: 26, fontWeight: '800', letterSpacing: 2, color: colors.ink }}>WORKIZ</T>
           </View>
-          <T v="title">Workiz Payments</T>
-          <T v="muted">Collect payments in the field</T>
+          <T v="title" style={{ color: colors.white }}>Payments</T>
+          <T v="muted" style={{ color: colors.mutedOnDark }}>Collect payments in the field</T>
         </View>
 
         <View style={{ gap: 14 }}>
           {formError && <Banner text={formError} />}
           <TextField
+            dark
             label="Email"
             value={email}
             onChangeText={setEmail}
@@ -61,6 +65,7 @@ export default function LoginScreen() {
             onSubmitEditing={() => passRef.current?.focus()}
           />
           <TextField
+            dark
             label="Password"
             ref={passRef}
             value={password}
@@ -80,7 +85,7 @@ export default function LoginScreen() {
           />
           <Button title="Sign in" onPress={submit} loading={busy} />
         </View>
-        <T v="muted" style={{ textAlign: 'center' }}>Demo account: tech@workiz.com</T>
+        <T v="muted" style={{ textAlign: 'center', color: colors.mutedOnDark, fontFamily: FONT }}>Demo account: tech@workiz.com</T>
       </KeyboardAvoidingView>
     </Screen>
   );

@@ -15,7 +15,7 @@ type Preset = 'today' | '7d' | '30d' | 'all' | 'custom';
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const endOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-const fmtDate = (d: Date) => d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+const fmtDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 export default function ReportsScreen() {
   const [preset, setPreset] = useState<Preset>('7d');
@@ -95,8 +95,8 @@ export default function ReportsScreen() {
       </View>
 
       <Card style={{ gap: 12, backgroundColor: colors.ink }}>
-        <T v="label" style={{ color: '#9AA6C7' }}>Total collected (approved)</T>
-        <T v="big" style={{ color: '#fff', fontSize: 34 }} adjustsFontSizeToFit numberOfLines={1}>
+        <T v="label" style={{ color: colors.mutedOnDark }}>Total collected (approved)</T>
+        <T v="big" style={{ color: colors.accent, fontSize: 34 }} adjustsFontSizeToFit numberOfLines={1}>
           {formatCents(totals?.approvedCents ?? 0)}
         </T>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -108,7 +108,7 @@ export default function ReportsScreen() {
           ].map((x) => (
             <View key={x.l}>
               <T style={{ color: '#fff', fontWeight: '800' }}>{x.v}</T>
-              <T v="muted" style={{ color: '#9AA6C7' }}>{x.l}</T>
+              <T v="muted" style={{ color: colors.mutedOnDark }}>{x.l}</T>
             </View>
           ))}
         </View>
@@ -150,7 +150,7 @@ function DateButton({ label, date, onPress, active }: { label: string; date: Dat
   return (
     <Pressable
       onPress={onPress}
-      style={{ flex: 1, backgroundColor: '#fff', borderRadius: 12, padding: 12, borderWidth: 1.5, borderColor: active ? colors.primary : colors.line }}
+      style={{ flex: 1, backgroundColor: '#fff', borderRadius: 12, padding: 12, borderWidth: 1.5, borderColor: active ? colors.ink : colors.line }}
     >
       <T v="label">{label}</T>
       <T style={{ fontWeight: '700' }}>{fmtDate(date)}</T>

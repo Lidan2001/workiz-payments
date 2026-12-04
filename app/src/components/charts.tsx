@@ -1,22 +1,38 @@
 import React from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, Rect, Text as SvgText } from 'react-native-svg';
-import { colors } from '@/lib/theme';
+import { FONT, colors } from '@/lib/theme';
 
-/** Circular progress (0..1) with arbitrary content in the middle. */
-export function Ring({ progress, size = 150, stroke = 14, children }: { progress: number; size?: number; stroke?: number; children?: React.ReactNode }) {
+/** Circular progress (0..1) with arbitrary content in the middle. Defaults are tuned for a dark card. */
+export function Ring({
+  progress,
+  size = 160,
+  stroke = 14,
+  track = 'rgba(255,255,255,0.14)',
+  color = colors.accent,
+  doneColor = colors.success,
+  children,
+}: {
+  progress: number;
+  size?: number;
+  stroke?: number;
+  track?: string;
+  color?: string;
+  doneColor?: string;
+  children?: React.ReactNode;
+}) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const p = Math.max(0, Math.min(1, progress));
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute' }}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.primarySoft} strokeWidth={stroke} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
         <Circle
           cx={size / 2}
           cy={size / 2}
           r={r}
-          stroke={p >= 1 ? colors.success : colors.primary}
+          stroke={p >= 1 ? doneColor : color}
           strokeWidth={stroke}
           fill="none"
           strokeLinecap="round"
@@ -31,10 +47,10 @@ export function Ring({ progress, size = 150, stroke = 14, children }: { progress
   );
 }
 
-/** Minimal bar chart; the last bar (today) is highlighted. */
-export function Bars({ data, width, height = 120 }: { data: { label: string; value: number }[]; width: number; height?: number }) {
+/** Minimal bar chart; the last bar (today) is the Workiz yellow. Labels are always left-to-right. */
+export function Bars({ data, width, height = 130 }: { data: { label: string; value: number }[]; width: number; height?: number }) {
   const max = Math.max(1, ...data.map((d) => d.value));
-  const labelH = 20;
+  const labelH = 22;
   const chartH = height - labelH;
   const slot = width / data.length;
   const barW = Math.min(30, slot * 0.58);
@@ -46,8 +62,16 @@ export function Bars({ data, width, height = 120 }: { data: { label: string; val
         const isToday = i === data.length - 1;
         return (
           <React.Fragment key={d.label + i}>
-            <Rect x={x} y={chartH - h} width={barW} height={h} rx={6} fill={isToday ? colors.primary : d.value > 0 ? '#BFD2FF' : colors.line} />
-            <SvgText x={i * slot + slot / 2} y={height - 4} fontSize={11} fontWeight={isToday ? '700' : '500'} fill={isToday ? colors.ink : colors.muted} textAnchor="middle">
+            <Rect x={x} y={chartH - h} width={barW} height={h} rx={7} fill={isToday ? colors.accent : d.value > 0 ? colors.ink : colors.line} />
+            <SvgText
+              x={i * slot + slot / 2}
+              y={height - 5}
+              fontSize={11}
+              fontFamily={FONT}
+              fontWeight={isToday ? '700' : '500'}
+              fill={isToday ? colors.ink : colors.muted}
+              textAnchor="middle"
+            >
               {d.label}
             </SvgText>
           </React.Fragment>
@@ -57,11 +81,11 @@ export function Bars({ data, width, height = 120 }: { data: { label: string; val
   );
 }
 
-/** Two-segment horizontal split bar (e.g. card vs check). */
-export function SplitBar({ a, b, colorA = colors.primary, colorB = '#7C5CFF' }: { a: number; b: number; colorA?: string; colorB?: string }) {
+/** Two-segment horizontal split bar (card = navy, check = yellow). */
+export function SplitBar({ a, b, colorA = colors.ink, colorB = colors.accent }: { a: number; b: number; colorA?: string; colorB?: string }) {
   const total = a + b;
   return (
-    <View style={{ flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', backgroundColor: colors.line }}>
+    <View style={{ flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: colors.line }}>
       {total > 0 && (
         <>
           <View style={{ flex: a, backgroundColor: colorA }} />

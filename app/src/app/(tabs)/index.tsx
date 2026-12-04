@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { formatCents } from '@workiz/shared';
 import { Bars, Ring, SplitBar } from '@/components/charts';
 import { PaymentRow } from '@/components/PaymentRow';
-import { Banner, Button, Card, Empty, Loading, Screen, T } from '@/components/ui';
+import { Banner, Button, Card, Empty, IconBadge, Loading, Screen, T } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { shortDay } from '@/lib/format';
 import { useLatest, useStats } from '@/lib/queries';
@@ -51,7 +51,7 @@ export default function HomeScreen() {
           <T v="muted">{greeting()}</T>
           <T v="title">{name || 'Technician'} 👋</T>
         </View>
-        <Pressable onPress={confirmSignOut} accessibilityLabel="Sign out" style={{ padding: 10, backgroundColor: colors.white, borderRadius: 14 }}>
+        <Pressable onPress={confirmSignOut} accessibilityLabel="Sign out" style={{ padding: 12, backgroundColor: colors.white, borderRadius: 16 }}>
           <Ionicons name="log-out-outline" size={22} color={colors.ink} />
         </Pressable>
       </View>
@@ -60,21 +60,32 @@ export default function HomeScreen() {
         <Banner text={stats.error instanceof Error ? stats.error.message : 'Could not load stats'} action={{ label: 'Retry', onPress: () => void stats.refetch() }} />
       )}
 
-      <Card style={{ alignItems: 'center', gap: 14 }}>
-        <T v="label">Collected today</T>
+      {/* Hero: dark card with the yellow progress ring, like the Workiz site hero */}
+      <Card style={{ alignItems: 'center', gap: 14, backgroundColor: colors.ink, paddingVertical: 24 }}>
+        <T v="label" style={{ color: colors.mutedOnDark }}>Collected today</T>
         {stats.isPending ? (
-          <Loading />
+          <Loading color={colors.accent} />
         ) : (
           <>
-            <Ring progress={goal}>
-              <T v="big" style={{ fontSize: 28 }} adjustsFontSizeToFit numberOfLines={1}>
+            <Ring progress={goal} size={170} stroke={15}>
+              <T v="big" style={{ fontSize: 28, color: colors.white }} adjustsFontSizeToFit numberOfLines={1}>
                 {formatCents(s?.today.approvedCents ?? 0)}
               </T>
-              <T v="muted">of {formatCents(DAILY_GOAL_CENTS)} goal</T>
+              <T v="muted" style={{ color: colors.mutedOnDark }}>of {formatCents(DAILY_GOAL_CENTS)} goal</T>
             </Ring>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Ionicons name={delta >= 0 ? 'trending-up' : 'trending-down'} size={18} color={delta >= 0 ? colors.success : colors.danger} />
-              <T v="muted" style={{ color: delta >= 0 ? colors.success : colors.danger, fontWeight: '700' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 6,
+                backgroundColor: 'rgba(255,255,255,0.08)',
+                paddingHorizontal: 14,
+                paddingVertical: 8,
+                borderRadius: 999,
+              }}
+            >
+              <Ionicons name={delta >= 0 ? 'trending-up' : 'trending-down'} size={18} color={delta >= 0 ? '#4ADE80' : '#F87171'} />
+              <T v="muted" style={{ color: delta >= 0 ? '#4ADE80' : '#F87171', fontWeight: '700' }}>
                 {delta >= 0 ? '+' : '−'}
                 {formatCents(Math.abs(delta))} vs yesterday
               </T>
@@ -89,8 +100,8 @@ export default function HomeScreen() {
           { label: 'Success', value: s?.successRate == null ? '—' : `${Math.round(s.successRate * 100)}%`, icon: 'checkmark-circle' as const },
           { label: 'Average', value: s?.averageCents == null ? '—' : formatCents(s.averageCents), icon: 'stats-chart' as const },
         ].map((t) => (
-          <Card key={t.label} style={{ flex: 1, padding: 14, gap: 4 }}>
-            <Ionicons name={t.icon} size={18} color={colors.primary} />
+          <Card key={t.label} style={{ flex: 1, padding: 14, gap: 6 }}>
+            <IconBadge name={t.icon} size={34} />
             <T style={{ fontSize: 18, fontWeight: '800' }} adjustsFontSizeToFit numberOfLines={1}>{t.value}</T>
             <T v="muted">{t.label}</T>
           </Card>
@@ -110,8 +121,8 @@ export default function HomeScreen() {
         <T v="h2">Card vs check today</T>
         <SplitBar a={cardCents} b={checkCents} />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <T v="muted"><Ionicons name="ellipse" size={10} color={colors.primary} /> Card {formatCents(cardCents)}</T>
-          <T v="muted"><Ionicons name="ellipse" size={10} color="#7C5CFF" /> Check {formatCents(checkCents)}</T>
+          <T v="muted"><Ionicons name="ellipse" size={10} color={colors.ink} /> Card {formatCents(cardCents)}</T>
+          <T v="muted"><Ionicons name="ellipse" size={10} color={colors.accent} /> Check {formatCents(checkCents)}</T>
         </View>
       </Card>
 
@@ -119,7 +130,7 @@ export default function HomeScreen() {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <T v="h2">Latest payments</T>
           <Pressable onPress={() => router.navigate('/reports')} hitSlop={8}>
-            <T style={{ color: colors.primary, fontWeight: '700' }}>See all</T>
+            <T style={{ color: colors.blue, fontWeight: '700' }}>See all</T>
           </Pressable>
         </View>
         {latest.isPending ? (

@@ -44,11 +44,11 @@ export function formatDateTime(iso: string): string {
   const d = new Date(iso);
   const today = new Date();
   const sameDay = d.toDateString() === today.toDateString();
-  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  return sameDay ? `Today, ${time}` : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${time}`;
+  const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return sameDay ? `Today, ${time}` : `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`;
 }
 
 export function shortDay(dateKey: string): string {
   const [y, m, d] = dateKey.split('-').map(Number) as [number, number, number];
-  return new Date(y, m - 1, d).toLocaleDateString([], { weekday: 'short' });
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short' });
 }

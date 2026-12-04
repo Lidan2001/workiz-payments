@@ -23,7 +23,7 @@ import {
 } from '@/lib/format';
 import { onPaymentCreated } from '@/lib/queries';
 import { takeScan } from '@/lib/scanBus';
-import { colors, radius } from '@/lib/theme';
+import { FONT, colors, radius } from '@/lib/theme';
 
 type Method = 'card' | 'check';
 // 0 amount+customer, 1 payment type, 2 details, 3 review, 4 result
@@ -198,7 +198,7 @@ export default function AddPaymentScreen() {
       <View style={{ flexDirection: 'row', gap: 6 }}>
         {STEP_TITLES.map((t, i) => (
           <View key={t} style={{ flex: 1, gap: 6 }}>
-            <View style={{ height: 4, borderRadius: 2, backgroundColor: i <= step ? colors.primary : colors.line }} />
+            <View style={{ height: 4, borderRadius: 2, backgroundColor: i <= step ? colors.accent : colors.line }} />
             <T v="muted" style={{ fontWeight: i === step ? '800' : '500', color: i === step ? colors.ink : colors.muted }}>{t}</T>
           </View>
         ))}
@@ -220,7 +220,7 @@ export default function AddPaymentScreen() {
                 keyboardType="decimal-pad"
                 autoFocus
                 accessibilityLabel="Amount"
-                style={{ fontSize: 38, fontWeight: '800', color: colors.ink, minWidth: 120, textAlign: 'left', letterSpacing: -1 }}
+                style={{ fontSize: 38, fontWeight: '800', color: colors.ink, minWidth: 120, textAlign: 'left', letterSpacing: -1, fontFamily: FONT }}
               />
             </View>
             {showErr('amountCents') && <T v="muted" style={{ color: colors.danger }}>{showErr('amountCents')}</T>}
@@ -256,10 +256,10 @@ export default function AddPaymentScreen() {
                 set('method', o.m);
                 setStep(2);
               }}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 2, borderColor: f.method === o.m ? colors.primary : 'transparent' }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 2, borderColor: f.method === o.m ? colors.accent : 'transparent' }}
             >
-              <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
-                <Ionicons name={o.icon} size={26} color={colors.primary} />
+              <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name={o.icon} size={26} color={colors.ink} />
               </View>
               <View style={{ flex: 1 }}>
                 <T v="h2">{o.title}</T>
@@ -330,7 +330,7 @@ export default function AddPaymentScreen() {
         <>
           {!checkScanned ? (
             <Card style={{ alignItems: 'center', gap: 12, paddingVertical: 28 }}>
-              <Ionicons name="document-text" size={44} color={colors.primary} />
+              <Ionicons name="document-text" size={44} color={colors.ink} />
               <T v="h2">Scan the check</T>
               <T v="muted" style={{ textAlign: 'center' }}>
                 Lay the check flat and fit it in the frame, with the number line at the bottom. We read the routing, account and check numbers for you.
