@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Workiz Payments",
+    "slug": "workiz-payments",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "workizpayments",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.workizpayments.app",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.workizpayments.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#2F6BFF",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#2F6BFF",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Workiz Payments uses the camera to scan credit cards and checks.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        { "photosPermission": "Workiz Payments lets you pick a photo of a card or check to scan." }
+      ],
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
