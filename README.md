@@ -53,6 +53,14 @@ Fastify + TypeScript, Zod, ioredis, `@fastify/jwt`, bcrypt, helmet, rate limitin
 | GET | `/stats` | Home dashboard, computed for the technician's timezone |
 | GET | `/health` | pings Redis |
 
+### Simulated latency and errors
+As the assignment asks, the server imitates a flaky payment backend (`server/src/app.ts`, switched off with `SIMULATE=false`, always off in tests):
+
+- `POST /payments`, `GET /payments`, `/payments/latest` and `/stats` wait a random 300-1200 ms (`/health` and auth are not delayed);
+- about 8% of those requests fail with `503` before processing, and `POST /payments` can also fail **after** the payment was
+  already saved (a "lost response"). The app retries with the same `Idempotency-Key`, so the second attempt returns the saved payment (`200`)
+  instead of charging twice.
+
 ### Redis data model
 
 ```
@@ -122,6 +130,9 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:3000 npx expo start --dev-client   # to use 
 ```
 
 Release APK: `cd app/android && ./gradlew assembleRelease`.
+
+> The APK attached to the GitHub Release is signed with the default **debug key** (fine for a test build, not for a store release).
+> Android may ask to allow installs from unknown sources, and Play Protect can show a warning for apps outside the Play Store.
 
 ## Deployment
 
